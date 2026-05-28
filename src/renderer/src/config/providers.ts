@@ -43,6 +43,7 @@ import OcoolAiProviderLogo from '@renderer/assets/images/providers/ocoolai.png'
 import OllamaProviderLogo from '@renderer/assets/images/providers/ollama.png'
 import OpenAiProviderLogo from '@renderer/assets/images/providers/openai.png'
 import OpenRouterProviderLogo from '@renderer/assets/images/providers/openrouter.png'
+import ParallaxProviderLogo from '@renderer/assets/images/providers/parallax.png'
 import PerplexityProviderLogo from '@renderer/assets/images/providers/perplexity.png'
 import Ph8ProviderLogo from '@renderer/assets/images/providers/ph8.png'
 import PPIOProviderLogo from '@renderer/assets/images/providers/ppio.png'
@@ -737,6 +738,17 @@ export const SYSTEM_PROVIDERS_CONFIG: Record<SystemProviderId, SystemProvider> =
     models: SYSTEM_MODELS.mimo,
     isSystem: true,
     enabled: false
+  },
+  parallax: {
+    id: 'parallax',
+    name: 'Parallax',
+    type: 'openai',
+    apiKey: '',
+    apiHost: 'http://localhost:3001',
+    anthropicApiHost: 'http://localhost:3001',
+    models: SYSTEM_MODELS.parallax,
+    isSystem: true,
+    enabled: false
   }
 } as const
 
@@ -756,6 +768,7 @@ export const PROVIDER_LOGO_MAP: AtLeast<SystemProviderId, string> = {
   zai: ZaiAppLogo,
   ovms: IntelOvmsLogo,
   ollama: OllamaProviderLogo,
+  parallax: ParallaxProviderLogo,
   lmstudio: LMStudioProviderLogo,
   moonshot: MoonshotProviderLogo,
   openrouter: OpenRouterProviderLogo,
@@ -816,7 +829,7 @@ export function getProviderLogo(providerId: string) {
 }
 
 // export const SUPPORTED_REANK_PROVIDERS = ['silicon', 'jina', 'voyageai', 'dashscope', 'aihubmix']
-export const NOT_SUPPORTED_RERANK_PROVIDERS = ['ollama', 'lmstudio'] as const satisfies SystemProviderId[]
+export const NOT_SUPPORTED_RERANK_PROVIDERS = ['ollama', 'lmstudio', 'parallax'] as const satisfies SystemProviderId[]
 export const ONLY_SUPPORTED_DIMENSION_PROVIDERS = ['ollama', 'infini'] as const satisfies SystemProviderId[]
 
 type ProviderUrls = {
@@ -1207,6 +1220,16 @@ export const PROVIDER_URLS: Record<SystemProviderId, ProviderUrls> = {
       official: 'https://lmstudio.ai/',
       docs: 'https://lmstudio.ai/docs',
       models: 'https://lmstudio.ai/models'
+    }
+  },
+  parallax: {
+    api: {
+      url: 'http://localhost:3001'
+    },
+    websites: {
+      official: 'https://gradient.network',
+      docs: 'https://github.com/GradientHQ/parallax',
+      models: 'https://github.com/GradientHQ/parallax#supported-models'
     }
   },
   anthropic: {

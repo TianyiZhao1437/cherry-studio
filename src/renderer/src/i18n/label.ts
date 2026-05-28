@@ -64,6 +64,7 @@ const providerKeyMap = {
   ocoolai: 'provider.ocoolai',
   ovms: 'provider.ovms',
   ollama: 'provider.ollama',
+  parallax: 'provider.parallax',
   openai: 'provider.openai',
   openrouter: 'provider.openrouter',
   perplexity: 'provider.perplexity',
